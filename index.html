@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f6f7f9">
+  <meta name="description" content="OMNIA - All your tools in one place.">
+  <title>OMNIA — Your tools, one workspace</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/main.css">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script type="module" src="./js/app.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#dashboard" aria-label="OMNIA home">
+        <span class="brand-mark"><i data-lucide="layers"></i></span>
+        <span>OMNIA</span>
+      </a>
+      <div class="sidebar-label" data-i18n="workspace">WORKSPACE</div>
+      <nav class="nav-group">
+        <a class="nav-link active" href="#dashboard" data-page="dashboard"><i data-lucide="layout-dashboard"></i><span data-i18n="dashboard">ダッシュボード</span></a>
+        <a class="nav-link" href="#tools" data-page="tools"><i data-lucide="grid-3x3"></i><span data-i18n="allTools">すべてのツール</span></a>
+        <a class="nav-link" href="#utilities" data-page="utilities"><i data-lucide="wrench"></i><span data-i18n="utilities">便利ツール</span></a>
+        <a class="nav-link" href="#developer" data-page="developer"><i data-lucide="code-2"></i><span data-i18n="developer">開発者向け</span></a>
+      </nav>
+      <div class="sidebar-label" data-i18n="personal">PERSONAL</div>
+      <nav class="nav-group">
+        <a class="nav-link" href="#favorites" data-page="favorites"><i data-lucide="star"></i><span data-i18n="favorites">お気に入り</span></a>
+        <a class="nav-link" href="#history" data-page="history"><i data-lucide="history"></i><span data-i18n="history">最近使ったツール</span></a>
+      </nav>
+      <div class="sidebar-spacer"></div>
+      <nav class="nav-group bottom-nav">
+        <a class="nav-link" href="#settings" data-page="settings"><i data-lucide="settings"></i><span data-i18n="settings">設定</span></a>
+      </nav>
+      <div class="sidebar-footer"><span class="status-dot"></span><span>OMNIA v1.0.0</span></div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="icon-button mobile-menu" id="menuButton" aria-label="Open menu"><i data-lucide="menu"></i></button>
+        <div class="breadcrumb" id="breadcrumb">Workspace <span>/</span> Dashboard</div>
+        <div class="topbar-actions">
+          <label class="global-search"><i data-lucide="search"></i><input id="globalSearch" type="search" placeholder="ツールを検索..." data-i18n-placeholder="searchPlaceholder"><kbd>⌘ K</kbd></label>
+          <button class="icon-button" id="themeButton" aria-label="Toggle theme"><i data-lucide="moon"></i></button>
+          <button class="icon-button language-button" id="languageButton" aria-label="Change language">JA</button>
+        </div>
+      </header>
+      <section class="content" id="view" aria-live="polite"></section>
+      <footer class="page-footer">OMNIA <span>·</span> All your tools, one workspace.</footer>
+    </main>
+  </div>
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+  <div class="toast" id="toast" role="status"></div>
+</body>
+</html>
